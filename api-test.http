@@ -1,0 +1,96 @@
+# REST Client test dosyası
+# VS Code uzantısı: humao.rest-client
+# Kullanım: Her ### bloğunu ayrı ayrı çalıştırabilirsiniz.
+
+# Base URL seçimi
+@baseUrl = http://localhost:8000
+# Alternatif (Laragon):
+# @baseUrl = http://rehber.test
+
+### Health check (Laravel /up)
+GET {{baseUrl}}/up
+
+### Birimler - Liste (paginate)
+GET {{baseUrl}}/api/birimler
+    ?page=1
+
+### Birim - Oluştur
+POST {{baseUrl}}/api/birimler
+Content-Type: application/json
+
+{
+  "birim_adi": "aaaa",
+  "konumu": "c Blok"
+}
+
+### Birim - Detay
+# Birim ID'si için değişken
+@birimId = 1
+GET {{baseUrl}}/api/birimler/{{birimId}}
+
+### Birim - Güncelle
+PATCH {{baseUrl}}/api/birimler/{{birimId}}
+Content-Type: application/json
+
+{
+  "konumu": "B Blok"
+}
+
+### Birim - Sil
+DELETE {{baseUrl}}/api/birimler/{{birimId}}
+
+### Unvanlar - Liste
+GET {{baseUrl}}/api/unvanlar
+
+### Unvan - Oluştur
+POST {{baseUrl}}/api/unvanlar
+Content-Type: application/json
+
+{
+  "unvan_adi": "Uzman"
+}
+
+### Unvan - Detay
+@unvanId = 1
+GET {{baseUrl}}/api/unvanlar/{{unvanId}}
+
+### Unvan - Güncelle
+PATCH {{baseUrl}}/api/unvanlar/{{unvanId}}
+Content-Type: application/json
+
+{
+  "unvan_adi": "Kıdemli Uzman"
+}
+
+### Unvan - Sil
+DELETE {{baseUrl}}/api/unvanlar/{{unvanId}}
+
+### Personeller - Liste (ilişkiler dahil)
+GET {{baseUrl}}/api/personeller
+
+### Personel - Oluştur
+# Var olan unvan ve birim ID'lerini kullanın
+POST {{baseUrl}}/api/personeller
+Content-Type: application/json
+
+{
+  "adi_soyadi": "Ali Veli",
+  "unvan_id": 1,
+  "birim_id": 1,
+  "notlar": "Deneme notu"
+}
+
+### Personel - Detay
+@personelId = 1
+GET {{baseUrl}}/api/personeller/{{personelId}}
+
+### Personel - Güncelle
+PATCH {{baseUrl}}/api/personeller/{{personelId}}
+Content-Type: application/json
+
+{
+  "notlar": "Güncellenmiş not"
+}
+
+### Personel - Sil
+DELETE {{baseUrl}}/api/personeller/{{personelId}}
